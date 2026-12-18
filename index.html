@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أمانكم | AMANCOM — نموذج تجريبي</title>
+<style>
+:root{--green:#123d2e;--green2:#1d6549;--mint:#e8f0eb;--bg:#f5f8f6;--ink:#183329;--muted:#718078;--line:#e1e9e4;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 35px #153d2e12;position:relative;padding-bottom:84px}
+header{background:var(--green);color:#fff;padding:20px 20px 18px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.3px}
+.logo{width:42px;height:42px;border:1.5px solid #ffffff80;border-radius:14px;display:grid;place-items:center;background:#ffffff12}
+.logo svg{width:27px;height:27px}.sub{font-size:12px;color:#d2e3d9;margin-top:4px}
+.avatar{border:1px solid #ffffff55;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+main{padding:18px 16px}.screen{display:none}.screen.active{display:block}
+h2{font-size:20px;margin:4px 0 6px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.7}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:0 4px 14px #173d2e08}
+.section-title{font-weight:800;font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.map{height:260px;border-radius:18px;overflow:hidden;position:relative;background:#e9f0eb;border:1px solid #d8e5dc}
+.map svg{width:100%;height:100%;display:block}.map-label{position:absolute;top:12px;right:12px;background:#fff;padding:7px 10px;border-radius:10px;font-size:11px;box-shadow:0 2px 8px #0001}
+.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{min-height:86px;text-align:right;border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px;color:var(--ink);font:inherit;cursor:pointer}
+.quick .ico{font-size:22px;display:block;margin-bottom:8px}.quick b{font-size:13px}.quick small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.btn{border:0;background:var(--green);color:white;border-radius:12px;padding:13px 16px;font:700 14px Tahoma;cursor:pointer}
+.btn.secondary{background:var(--mint);color:var(--green)}.btn.danger{background:var(--red)}.btn.full{width:100%}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:14px Tahoma;background:#fff;color:var(--ink);margin:6px 0 12px}
+label{font-size:13px;font-weight:700}textarea{min-height:85px;resize:vertical}
+.field{margin-bottom:5px}.route-result{background:var(--mint);border-radius:14px;padding:13px;margin-top:12px;display:none;line-height:1.8;font-size:13px}
+.soshero{background:#fff1f0;border:1px solid #f6d1ce;border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
+.soshero .big{font-size:32px;color:var(--red);font-weight:900}.service{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:15px;margin-bottom:10px}
+.service .symbol{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}
+.service .info{flex:1}.service b{display:block}.service small{color:var(--muted);font-size:11px}.num{font-weight:900;font-size:18px;direction:ltr;text-align:right;margin-top:4px}
+.call{background:var(--green);color:white;text-decoration:none;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:bold}
+.notice{font-size:11px;color:var(--muted);line-height:1.7;background:#f7f9f7;padding:10px;border-radius:10px;margin-top:12px}
+.stars button{border:0;background:none;font-size:28px;color:#c5cec8;cursor:pointer;padding:2px}.stars button.on{color:#e5a52b}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:#7b8981;font:11px Tahoma;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px}.nav button span{font-size:19px}.nav button.active{color:var(--green);font-weight:bold}
+.pill{font-size:11px;color:var(--green);background:var(--mint);border-radius:30px;padding:5px 9px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#183329;color:white;padding:11px 16px;border-radius:12px;font-size:13px;display:none;z-index:10;max-width:90%;text-align:center}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:25px;overflow:hidden;min-height:850px}.nav{bottom:20px;border-radius:0 0 25px 25px}}
+</style>
+
+<meta name="theme-color" content="#123d2e">
+<meta name="description" content="أمانكم — منصة تجريبية للسلامة الحضرية والمسارات الآمنة والإبلاغ عن المخاطر.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top">
+  <div><div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M16 29S5 18.8 5 12.2A11 11 0 0 1 27 12.2C27 18.8 16 29 16 29Z" stroke="white" stroke-width="2"/><path d="M9 18h14M11 15h3v-4h4v7h3v-5h2" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>أمانكم <span style="font-size:13px;font-weight:500;opacity:.85">AMANCOM</span></div><div class="sub">مدينتك أكثر أماناً، بخطوة منك</div></div>
+  <div class="avatar">👤</div>
+ </div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="row"><div><h2>مرحباً بك 👋</h2><p class="hint">اكتشف مؤشرات السلامة حولك</p></div><span class="pill">نموذج تجريبي</span></div>
+ <div class="map">
+  <div class="map-label">🗺️ خريطة تجريبية — وسط المدينة</div>
+  <svg viewBox="0 0 400 260" preserveAspectRatio="none">
+   <rect width="400" height="260" fill="#eaf1ec"/>
+   <path d="M-10 55L410 205M-10 190L410 70M85 -10L180 275M310 -10L230 275" stroke="#fff" stroke-width="23"/>
+   <path d="M-10 55L410 205M-10 190L410 70M85 -10L180 275M310 -10L230 275" stroke="#d5e0d8" stroke-width="1.5" stroke-dasharray="5 5"/>
+   <path d="M-10 125C80 105 120 155 190 130S300 100 410 130" stroke="#6ca98a" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M65 22l35 0 0 27-35 0zM245 22h38v26h-38zM28 212h48v25H28zM320 205h45v27h-45z" fill="#d2e2d7"/>
+   <circle cx="115" cy="118" r="12" fill="#2c8b60" stroke="white" stroke-width="4"/><circle cx="280" cy="145" r="12" fill="#e0a33a" stroke="white" stroke-width="4"/><circle cx="220" cy="55" r="12" fill="#2c8b60" stroke="white" stroke-width="4"/>
+   <path d="M115 105l-5-8h10zM280 132l-5-8h10zM220 42l-5-8h10z" fill="#2c8b60"/>
+  </svg>
+ </div>
+ <div class="map-legend"><span><i class="dot" style="background:#2c8b60"></i>مؤشر جيد</span><span><i class="dot" style="background:#e0a33a"></i>يحتاج انتباهاً</span><span><i class="dot" style="background:#c45b51"></i>بلاغ مسجل</span></div>
+ <div class="section-title" style="margin-top:20px">الخدمات الرئيسية</div>
+ <div class="quick">
+  <button onclick="show('routes')"><span class="ico">🧭</span><b>المسارات الآمنة</b><small>اختر وجهتك</small></button>
+  <button onclick="show('assessment')"><span class="ico">📍</span><b>تقييم مكان</b><small>قيّم السلامة الحضرية</small></button>
+  <button onclick="show('report')"><span class="ico">📷</span><b>الإبلاغ عن خطر</b><small>أرسل بلاغاً مكانياً</small></button>
+  <button onclick="show('sos')"><span class="ico">🆘</span><b>طلب المساعدة SOS</b><small>أرقام مصالح الطوارئ</small></button>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row"><b>آخر المستجدات</b><span class="pill">بيانات توضيحية</span></div><p class="hint" style="margin:8px 0 0">💡 إنارة معطلة — شارع رئيسي · منذ ساعتين</p></div>
+</section>
+
+<section id="routes" class="screen">
+ <h2>المسارات الآمنة 🧭</h2><p class="hint">أدخل نقطة الانطلاق والوجهة لمعاينة مسار تجريبي.</p>
+ <div class="card">
+  <div class="field"><label>نقطة الانطلاق</label><input id="from" placeholder="مثال: ساحة المدينة"/></div>
+  <div class="field"><label>الوجهة</label><input id="to" placeholder="مثال: الجامعة"/></div>
+  <button class="btn full" onclick="route()">اعرض المسار المقترح</button>
+  <div id="routeResult" class="route-result">✅ <b>تم إنشاء مسار توضيحي</b><br>المسافة: 1.8 كم · المدة: 22 دقيقة<br>مؤشرات توضيحية: إنارة جيدة، نشاط بشري متوسط.<br><small>هذه بيانات تجريبية وليست توجيهاً ملاحياً حقيقياً.</small></div>
+ </div>
+ <div class="map"><svg viewBox="0 0 400 260" preserveAspectRatio="none"><rect width="400" height="260" fill="#eaf1ec"/><path d="M-10 50L410 210M-10 200L410 60M100 -10L200 270M300 -10L230 270" stroke="#fff" stroke-width="25"/><path d="M40 220Q100 180 130 145T225 115T345 40" stroke="#1d8055" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="40" cy="220" r="9" fill="#123d2e" stroke="white" stroke-width="3"/><circle cx="345" cy="40" r="9" fill="#b42318" stroke="white" stroke-width="3"/></svg></div>
+</section>
+
+<section id="assessment" class="screen">
+ <h2>تقييم السلامة الحضرية</h2><p class="hint">ساهم في تقييم خصائص المكان، وليس الانطباع العام فقط.</p>
+ <div class="card">
+  <label>اسم المكان أو الشارع</label><input id="place" placeholder="أدخل اسم المكان"/>
+  <label>الإنارة</label><select><option>جيدة</option><option>متوسطة</option><option>ضعيفة</option></select>
+  <label>وضوح الرؤية</label><select><option>واضح</option><option>متوسط</option><option>ضعيف</option></select>
+  <label>النشاط البشري</label><select><option>مرتفع</option><option>متوسط</option><option>منخفض</option></select>
+  <label>حالة الرصيف والتهيئة</label><select><option>جيدة</option><option>متوسطة</option><option>متدهورة</option></select>
+  <button class="btn full" onclick="toast('تم حفظ التقييم التجريبي بنجاح')">إرسال التقييم</button>
+ </div>
+ <div class="card"><b>تقييم تجربة المكان منفصل</b><p class="hint">النظافة، جودة الخدمة، الاستقبال والمعاملة تُقيّم في قسم مستقل.</p><button class="btn secondary full" onclick="show('reviews')">تقييم تجربة المكان</button></div>
+</section>
+
+<section id="reviews" class="screen">
+ <h2>تقييم تجربة المكان</h2><p class="hint">هذا التقييم يخص جودة التجربة ولا يمثل مؤشر السلامة.</p>
+ <div class="card">
+  <label>اسم المكان</label><input placeholder="مثال: مقهى أو متجر"/>
+  <label>النظافة</label><div class="stars" data-rating="0"><button onclick="rate(this,1)">★</button><button onclick="rate(this,2)">★</button><button onclick="rate(this,3)">★</button><button onclick="rate(this,4)">★</button><button onclick="rate(this,5)">★</button></div>
+  <label>الخدمة والاستقبال</label><select><option>ممتاز</option><option>جيد</option><option>متوسط</option><option>ضعيف</option></select>
+  <label>ملاحظات</label><textarea placeholder="شارك تجربتك..."></textarea>
+  <button class="btn full" onclick="toast('تم تسجيل التقييم التجريبي')">نشر التقييم</button>
+ </div>
+</section>
+
+<section id="report" class="screen">
+ <h2>الإبلاغ عن خطر حضري</h2><p class="hint">ساعد في رصد المشكلات التي تؤثر على جودة وأمان الفضاء العام.</p>
+ <div class="card">
+  <label>نوع الخطر</label><select><option>إنارة معطلة</option><option>رصيف متضرر</option><option>مبنى مهجور</option><option>عائق يحجب الرؤية</option><option>مشكلة أخرى</option></select>
+  <label>الموقع</label><input placeholder="اسم الشارع أو الحي"/>
+  <label>وصف المشكلة</label><textarea placeholder="اشرح المشكلة باختصار..."></textarea>
+  <label>إرفاق صورة (اختياري)</label><input type="file" accept="image/*"/>
+  <button class="btn full" onclick="toast('تم إرسال البلاغ التجريبي')">إرسال البلاغ</button>
+ </div>
+</section>
+
+<section id="sos" class="screen">
+ <h2>طلب المساعدة SOS</h2><p class="hint">اختر الجهة المناسبة حسب نوع الحالة.</p>
+ <div class="soshero"><div class="big">SOS</div><b>اتصال سريع بمصالح الطوارئ</b><p class="hint" style="margin:6px 0 0">اختر الجهة ثم أكد الاتصال من هاتفك.</p></div>
+ <div class="service"><div class="symbol">👮</div><div class="info"><b>الشرطة</b><div class="num">1548</div><small>للحالات الأمنية</small></div><a class="call" href="tel:1548">اتصال</a></div>
+ <div class="service"><div class="symbol">🛡️</div><div class="info"><b>الدرك الوطني</b><div class="num">1055</div><small>للحالات الأمنية</small></div><a class="call" href="tel:1055">اتصال</a></div>
+ <div class="service"><div class="symbol">🚑</div><div class="info"><b>الحماية المدنية</b><div class="num">14</div><small>الإسعاف والحرائق والحوادث</small></div><a class="call" href="tel:14">اتصال</a></div>
+ <div class="notice">تنبيه: هذا نموذج تجريبي. أزرار الاتصال تفتح تطبيق الهاتف على الرقم المختار، ولا يرسل التطبيق بلاغاً تلقائياً ولا يؤكد وصول أي جهة. تحققي من الأرقام رسمياً قبل الاعتماد الفعلي.</div>
+</section>
+
+<section id="profile" class="screen">
+ <h2>حسابي</h2><p class="hint">إدارة ملفك ومساهماتك في أمانكم.</p>
+ <div class="card"><div class="row"><div><b>مستخدم تجريبي</b><p class="hint" style="margin:4px 0">عضو في مجتمع أمانكم</p></div><div class="avatar" style="background:var(--mint);color:var(--green)">👤</div></div></div>
+ <div class="card"><div class="row"><span>بلاغاتي</span><b>02</b></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row"><span>تقييماتي</span><b>04</b></div></div>
+ <div class="card"><div class="row"><span>لغة التطبيق</span><select style="width:120px;margin:0"><option>العربية</option><option>Français</option></select></div></div>
+ <button class="btn secondary full" onclick="toast('هذه خاصية تجريبية')">الإعدادات</button>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-screen="home" onclick="show('home',this)"><span>⌂</span>الرئيسية</button>
+ <button data-screen="routes" onclick="show('routes',this)"><span>🧭</span>المسارات</button>
+ <button data-screen="report" onclick="show('report',this)"><span>＋</span>إبلاغ</button>
+ <button data-screen="sos" onclick="show('sos',this)"><span>🆘</span>SOS</button>
+ <button data-screen="profile" onclick="show('profile',this)"><span>☻</span>حسابي</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));let nav=document.querySelector('.nav button[data-screen="'+id+'"]');if(nav)nav.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function route(){let a=document.getElementById('from').value,b=document.getElementById('to').value;if(!a||!b){toast('أدخل نقطة الانطلاق والوجهة أولاً');return}document.getElementById('routeResult').style.display='block'}
+function rate(btn,n){let parent=btn.parentElement;parent.dataset.rating=n;parent.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i<n))}
+</script>
+
+<div id="install-banner" style="display:none;position:fixed;top:12px;left:12px;right:12px;z-index:20;max-width:430px;margin:auto;background:#123d2e;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 8px 28px #0002;font:13px Tahoma;align-items:center;gap:10px">
+  <span style="flex:1">ثبّت أمانكم على هاتفك للوصول السريع</span>
+  <button id="install-app" style="border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#123d2e;font-weight:bold">تثبيت</button>
+  <button id="dismiss-install" aria-label="إغلاق" style="border:0;background:transparent;color:white;font-size:20px">×</button>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.log('SW registration failed', err));
+  });
+}
+let amancomInstallPrompt = null;
+const installBanner = document.getElementById('install-banner');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  amancomInstallPrompt = event;
+  if (installBanner) installBanner.style.display = 'flex';
+});
+document.getElementById('install-app')?.addEventListener('click', async () => {
+  if (!amancomInstallPrompt) return;
+  amancomInstallPrompt.prompt();
+  await amancomInstallPrompt.userChoice;
+  amancomInstallPrompt = null;
+  if (installBanner) installBanner.style.display = 'none';
+});
+document.getElementById('dismiss-install')?.addEventListener('click', () => {
+  if (installBanner) installBanner.style.display = 'none';
+});
+window.addEventListener('appinstalled', () => {
+  if (installBanner) installBanner.style.display = 'none';
+});
+</script>
+
+</body></html>
